@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Builder</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;700;900&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="resume.css">
+</head>
+
+<body>
+  <header>
+    <div class="logo">Resume<span>Builder</span></div>
+    <div class="badge">Gemini AI</div>
+  </header>
+
+  <div class="app">
+    <div class="intro">
+      <h1>Build your resume with AI</h1>
+      <p>Answer a few questions — Gemini writes the content for you.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step-dot active" id="sd1">1</div>
+      <div class="step-line" id="sl1"></div>
+      <div class="step-dot" id="sd2">2</div>
+      <div class="step-line" id="sl2"></div>
+      <div class="step-dot" id="sd3">3</div>
+      <div class="step-line" id="sl3"></div>
+      <div class="step-dot" id="sd4">4</div>
+      <div class="step-line" id="sl4"></div>
+      <div class="step-dot" id="sd5">5</div>
+    </div>
+
+    <div class="chat-wrap glass-card">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progress-bar" style="width:0%"></div>
+      </div>
+      <div class="chips" id="chips-row"></div>
+      <div class="chat-body" id="chat-body"></div>
+      <div class="input-bar">
+        <input type="text" id="user-input" placeholder="Type your answer…" autocomplete="off" />
+        <button class="send-btn" id="send-btn" onclick="handleSend()">Send</button>
+      </div>
+    </div>
+
+    <div id="tpl-section" style="display:none" class="template-section">
+      <h2>Choose a template</h2>
+      <p>Click any to switch instantly.</p>
+      <div class="tpl-grid">
+        <div class="tpl-card selected" onclick="selectTemplate('nova')" id="tc-nova">
+          <div class="tpl-preview" style="background:linear-gradient(135deg,#7c3aed,#06b6d4)">🌌</div>
+          <div class="tpl-label">Nova</div>
+          <div class="tpl-sub">Colorful</div>
+          <div class="tpl-check">✓</div>
+        </div>
+        <div class="tpl-card" onclick="selectTemplate('clean')" id="tc-clean">
+          <div class="tpl-preview"
+            style="background:#f9f9f9;border-bottom:2px solid #111;font-size:.65rem;font-weight:700;color:#111">CLEAN
+          </div>
+          <div class="tpl-label">Clean</div>
+          <div class="tpl-sub">Minimal</div>
+          <div class="tpl-check">✓</div>
+        </div>
+        <div class="tpl-card" onclick="selectTemplate('serif')" id="tc-serif">
+          <div class="tpl-preview"
+            style="background:#faf9f6;font-family:'Playfair Display',serif;color:#1a1a1a;font-size:.8rem;font-style:italic;font-weight:700">
+            Serif</div>
+          <div class="tpl-label">Serif</div>
+          <div class="tpl-sub">Classic</div>
+          <div class="tpl-check">✓</div>
+        </div>
+        <div class="tpl-card" onclick="selectTemplate('mono')" id="tc-mono">
+          <div class="tpl-preview"
+            style="background:#0e1117;font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#3fb950">
+            &lt;dev/&gt;</div>
+          <div class="tpl-label">Mono</div>
+          <div class="tpl-sub">Developer</div>
+          <div class="tpl-check">✓</div>
+        </div>
+        <div class="tpl-card" onclick="selectTemplate('dark')" id="tc-dark">
+          <div class="tpl-preview"
+            style="background:#111;color:#666;font-size:.68rem;font-weight:600;letter-spacing:.06em">DARK</div>
+          <div class="tpl-label">Dark</div>
+          <div class="tpl-sub">Executive</div>
+          <div class="tpl-check">✓</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="preview-wrap" class="preview-wrap" style="display:none">
+      <div class="preview-header">
+        <h2>Your Resume</h2>
+        <div class="preview-actions">
+          <button class="action-btn btn-outline"
+            onclick="document.getElementById('tpl-section').scrollIntoView({behavior:'smooth'})">
+            🎨 Template
+          </button>
+          <button class="action-btn btn-outline" onclick="openEditModal()">
+            ✏️ Edit
+          </button>
+          <button class="action-btn btn-blue" onclick="downloadResume()">
+            ⬇ Download
+          </button>
+          <button class="action-btn btn-green" onclick="printResume()">
+            🖨 Print
+          </button>
+        </div>
+      </div>
+      <div class="a4-wrap">
+        <div id="resume-outer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── EDIT MODAL ── -->
+  <div class="modal-overlay" id="edit-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>✏️ Edit Resume</h3>
+        <button class="modal-close" onclick="closeEditModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- filled by JS -->
+      </div>
+      <div class="modal-footer">
+        <button class="action-btn btn-outline" onclick="closeEditModal()">Cancel</button>
+        <button class="action-btn btn-dark" onclick="saveEdit()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+</body>
+<script src="script.js"></script>
+
+</html>
